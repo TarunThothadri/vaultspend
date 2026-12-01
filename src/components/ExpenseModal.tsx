@@ -3,14 +3,14 @@ import { CalendarDays, Calculator as CalcIcon, X } from 'lucide-react';
 import type { Expense } from '../types';
 import Calculator from './Calculator';
 
-export default function ExpenseModal({ categories, people, onClose, onSave }: {
-  categories: string[]; people: string[]; onClose: () => void; onSave: (e: Expense) => void;
+export default function ExpenseModal({ categories, people, initialExpense, onClose, onSave }: {
+  categories: string[]; people: string[];initialExpense?: Expense; onClose: () => void; onSave: (e: Expense) => void;
 }) {
-  const [date, setDate] = useState(new Date().toISOString().slice(0,10));
-  const [category, setCategory] = useState(categories[0] || 'Other');
-  const [person, setPerson] = useState(people[0] || 'Myself');
-  const [description, setDescription] = useState('');
-  const [amount, setAmount] = useState('');
+  const [date, setDate] = useState(initialExpense?.Date || new Date().toISOString().slice(0,10));
+  const [category, setCategory] = useState(initialExpense?.Category || categories[0] || 'Other');
+  const [person, setPerson] = useState(initialExpense?.['For/With'] || people[0] || 'Myself');
+  const [description, setDescription] = useState(initialExpense?.Description || '');
+  const [amount, setAmount] = useState(initialExpense?.Expense ? String(initialExpense.Expense) : '');
   const [calc, setCalc] = useState(false);
   const [calendar, setCalendar] = useState(false);
   const valid = Number(amount) > 0 && Number.isFinite(Number(amount));
