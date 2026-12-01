@@ -15,4 +15,4 @@ export type VaultData = {
 };
 
 export type GoogleUser = { name: string; email: string; picture?: string };
-export type Timeframe = 'Monthly' | 'Yearly' | 'Everything';
+export type Timeframe = 'Daily' | 'Monthly' | 'Yearly' | 'Everything';
